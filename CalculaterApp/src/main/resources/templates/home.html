@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 30px 35px;
+            border-radius: 12px;
+            width: 320px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+            color: #333;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            margin-top: 20px;
+            gap: 10px;
+        }
+
+        button {
+            flex: 1 1 45%;
+            padding: 10px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+            font-size: 14px;
+        }
+
+        button[value="add"] { background-color: #28a745; }
+        button[value="sub"] { background-color: #dc3545; }
+        button[value="mul"] { background-color: #17a2b8; }
+        button[value="div"] { background-color: #ffc107; color: #333; }
+
+        button:hover {
+            opacity: 0.9;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Simple Calculator</h1>
+
+    <form action="/api/calculate" method="POST">
+
+        <label for="num1">Enter Number 1:</label>
+        <input type="number" id="num1" name="num1" required>
+
+        <label for="num2">Enter Number 2:</label>
+        <input type="number" id="num2" name="num2" required>
+
+        <div class="buttons">
+            <button type="submit" name="operation" value="add">Add</button>
+            <button type="submit" name="operation" value="sub">Subtract</button>
+            <button type="submit" name="operation" value="mul">Multiply</button>
+            <button type="submit" name="operation" value="div">Divide</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>

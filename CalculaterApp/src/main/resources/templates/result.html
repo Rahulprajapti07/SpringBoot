@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Result</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 25px 35px;
+            border-radius: 10px;
+            width: 350px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            margin: 10px 0;
+            color: #555;
+        }
+
+        label {
+            display: block;
+            margin-top: 15px;
+            font-weight: bold;
+            color: #444;
+        }
+
+        input {
+            width: 100%;
+            padding: 8px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .buttons {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 20px;
+        }
+
+        button {
+            width: 48%;
+            padding: 8px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        button[value="add"] { background: #28a745; }
+        button[value="sub"] { background: #dc3545; }
+        button[value="mul"] { background: #17a2b8; }
+        button[value="div"] { background: #ffc107; color: #333; }
+
+        button:hover {
+            opacity: 0.9;
+        }
+
+        .error {
+            color: red;
+            font-weight: bold;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>Calculation Result</h1>
+
+        <p><strong>Result:</strong> <span th:text="${result}"></span></p>
+        <p><strong>Operation:</strong> <span th:text="${operation}"></span></p>
+
+        <form action="/api/calculate" method="POST">
+            <label for="num1">Enter Number 1:</label>
+            <input type="number" id="num1" name="num1" th:value="${num1}" required>
+
+            <label for="num2">Enter Number 2:</label>
+            <input type="number" id="num2" name="num2" th:value="${num2}" required>
+
+            <div class="buttons">
+                <button type="submit" name="operation" value="add">Add</button>
+                <button type="submit" name="operation" value="sub">Subtract</button>
+            </div>
+
+            <div class="buttons">
+                <button type="submit" name="operation" value="mul">Multiply</button>
+                <button type="submit" name="operation" value="div">Divide</button>
+            </div>
+        </form>
+    </div>
+</body>
+</html>
